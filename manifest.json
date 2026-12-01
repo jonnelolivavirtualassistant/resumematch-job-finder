@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ResumeMatch Job Finder",
   "short_name": "ResumeMatch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Upload your resume and get a ranked list of live remote jobs that match your skills, then apply and track applications.",
   "permissions": ["sidePanel", "storage"],
   "host_permissions": [

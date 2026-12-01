@@ -45,6 +45,14 @@ Works in Chrome 116+ and other Chromium browsers with side panel support (Edge, 
 - **Adding skills**: to support more skills or titles, add entries to `SKILLS` / `ROLES` in `lib/skills.js`.
 - **Privacy**: your data (resume text, profile and tracker) stays in `chrome.storage.local` on this computer.
 
+## Privacy
+
+Your resume never leaves your computer. See [PRIVACY.md](PRIVACY.md). Click **Delete my data** at the bottom of the panel to erase everything.
+
+## Publishing
+
+[CHROMEWEBSTORE.md](CHROMEWEBSTORE.md) has the full Chrome Web Store listing: descriptions, permission justifications and privacy answers. Screenshots and promo tiles are in `store-assets/`. Run `package-store.ps1` to build the upload zip.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

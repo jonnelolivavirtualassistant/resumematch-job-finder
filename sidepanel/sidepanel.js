@@ -494,6 +494,35 @@ async function aiRewrite(job, textarea, btn, statusEl) {
 }
 
 // ---------------------------------------------------------------------------
+// Delete all stored data (two-step confirm)
+
+const clearBtn = $('#clear-btn');
+let clearTimer = 0;
+clearBtn.addEventListener('click', async () => {
+  if (!clearBtn.classList.contains('confirm')) {
+    clearBtn.classList.add('confirm');
+    clearBtn.textContent = 'Click again to erase your resume, profile and tracker';
+    clearTimer = setTimeout(() => {
+      clearBtn.classList.remove('confirm');
+      clearBtn.textContent = 'Delete my data';
+    }, 5000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  await chrome.storage.local.clear();
+  Object.assign(state, { profile: null, ranked: [], errors: [], fetchedAt: 0, tracker: {}, shown: PAGE });
+  clearBtn.classList.remove('confirm');
+  clearBtn.textContent = 'Delete my data';
+  $('#results').hidden = true;
+  $('#paste-text').value = '';
+  $('#file-input').value = '';
+  renderProfile();
+  updateCounts();
+  showView('find');
+  setUploadStatus('All your data was deleted from this browser.');
+});
+
+// ---------------------------------------------------------------------------
 // Init
 
 (async function init() {
