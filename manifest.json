@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ResumeMatch Job Finder",
+  "short_name": "ResumeMatch",
+  "version": "1.0.0",
+  "description": "Upload your resume and get a ranked list of live remote jobs that match your skills, then apply and track applications.",
+  "permissions": ["sidePanel", "storage"],
+  "host_permissions": [
+    "https://remotive.com/*",
+    "https://remoteok.com/*",
+    "https://jobicy.com/*",
+    "https://www.arbeitnow.com/*"
+  ],
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel/sidepanel.html" },
+  "action": {
+    "default_title": "Open ResumeMatch",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

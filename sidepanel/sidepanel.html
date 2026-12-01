@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeMatch</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon-32.png" alt="" width="22" height="22">
+      <span>ResumeMatch</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab" data-view="find" aria-selected="true">Jobs</button>
+      <button role="tab" class="tab" data-view="saved" aria-selected="false">Saved <span class="count" id="saved-count">0</span></button>
+      <button role="tab" class="tab" data-view="applied" aria-selected="false">Applied <span class="count" id="applied-count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- FIND VIEW -->
+    <section id="view-find" class="view">
+      <!-- Upload step -->
+      <div id="upload-card" class="card" hidden>
+        <h1>Find jobs that fit your resume</h1>
+        <p class="muted">Upload your resume and get a ranked list of live remote jobs you can apply to right now.</p>
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+          <strong>Drop your resume here</strong>
+          <span class="muted">or click to choose · PDF, DOCX or TXT</span>
+        </label>
+        <details id="paste-box">
+          <summary>Paste resume text instead</summary>
+          <textarea id="paste-text" rows="8" placeholder="Paste the full text of your resume…"></textarea>
+          <button id="paste-btn" class="btn primary" type="button">Analyze text</button>
+        </details>
+        <p id="upload-status" class="status" role="status"></p>
+        <p class="fine">Your resume is read on your device and stored only in this browser.</p>
+      </div>
+
+      <!-- Profile -->
+      <div id="profile-card" class="card" hidden>
+        <div class="profile-head">
+          <div>
+            <h2 id="p-name">Your profile</h2>
+            <p class="muted" id="p-meta"></p>
+          </div>
+          <button id="replace-btn" class="btn ghost small" type="button">Replace resume</button>
+        </div>
+
+        <div class="field">
+          <span class="label">Target roles</span>
+          <div class="chips" id="role-chips"></div>
+          <form class="add-row" id="role-form">
+            <input id="role-input" type="text" placeholder="Add a role, e.g. Executive Assistant" autocomplete="off">
+            <button class="btn small" type="submit">Add</button>
+          </form>
+        </div>
+
+        <div class="field">
+          <span class="label">Skills found in your resume</span>
+          <div class="chips" id="skill-chips"></div>
+          <form class="add-row" id="skill-form">
+            <input id="skill-input" type="text" placeholder="Add a skill" autocomplete="off">
+            <button class="btn small" type="submit">Add</button>
+          </form>
+        </div>
+
+        <button id="find-btn" class="btn primary wide" type="button">Find matching jobs</button>
+      </div>
+
+      <!-- Results -->
+      <div id="results" hidden>
+        <div class="filters card">
+          <div class="filter-row">
+            <input id="filter-text" type="search" placeholder="Filter by title, company, location…" aria-label="Filter jobs">
+          </div>
+          <div class="filter-row">
+            <label for="min-score" class="label inline">Min match <output id="min-score-out">30%</output></label>
+            <input id="min-score" type="range" min="0" max="90" step="5" value="30">
+          </div>
+          <div class="filter-row sources" id="source-filters"></div>
+          <p class="muted small" id="results-meta"></p>
+        </div>
+        <p id="results-errors" class="status warn" hidden></p>
+        <ol id="job-list" class="job-list"></ol>
+        <button id="more-btn" class="btn ghost wide" type="button" hidden>Show more</button>
+      </div>
+    </section>
+
+    <!-- SAVED VIEW -->
+    <section id="view-saved" class="view" hidden>
+      <ol id="saved-list" class="job-list"></ol>
+      <p id="saved-empty" class="empty">No saved jobs yet. Tap ☆ Save on any job to keep it here.</p>
+    </section>
+
+    <!-- APPLIED VIEW -->
+    <section id="view-applied" class="view" hidden>
+      <ol id="applied-list" class="job-list"></ol>
+      <p id="applied-empty" class="empty">Jobs you apply to appear here so you can track their status.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Jobs from
+    <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>,
+    <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>,
+    <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and
+    <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>.
+  </footer>
+
+  <template id="job-tpl">
+    <li class="job">
+      <div class="job-top">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="job-info">
+          <a class="job-title" target="_blank" rel="noopener"></a>
+          <div class="job-company"></div>
+          <div class="job-meta muted"></div>
+        </div>
+        <div class="score" title="How well this job matches your resume"></div>
+      </div>
+      <div class="chips matched"></div>
+      <div class="chips missing"></div>
+      <details class="job-desc">
+        <summary>Description</summary>
+        <p></p>
+      </details>
+      <div class="job-actions">
+        <button class="btn primary small apply-btn" type="button">Apply ↗</button>
+        <button class="btn ghost small save-btn" type="button">☆ Save</button>
+        <button class="btn ghost small note-btn" type="button">Cover note</button>
+        <select class="status-select small" aria-label="Application status" hidden>
+          <option value="applied">Applied</option>
+          <option value="interview">Interviewing</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button class="btn ghost small remove-btn" type="button" hidden>Remove</button>
+      </div>
+      <div class="note-box" hidden>
+        <textarea rows="9" aria-label="Cover note"></textarea>
+        <div class="note-actions">
+          <button class="btn small copy-btn" type="button">Copy</button>
+          <button class="btn ghost small ai-btn" type="button" hidden>✨ Rewrite with on-device AI</button>
+          <span class="note-status muted small" role="status"></span>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
